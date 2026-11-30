@@ -58,6 +58,13 @@
                     <cbc:ID>VAT</cbc:ID>
                 </cac:TaxScheme>
             </cac:PartyTaxScheme>
+            <cac:PartyTaxScheme>
+                <!-- BT-32 Seller tax registration identifier.-->
+                <cbc:CompanyID>12/345/67890</cbc:CompanyID>
+                <cac:TaxScheme>
+                    <cbc:ID>SellerTaxRegistration</cbc:ID>
+                </cac:TaxScheme>
+            </cac:PartyTaxScheme>
             <cac:PartyLegalEntity>
                 <!-- BT-27 Seller Name -->
                 <cbc:RegistrationName>Supplier Registration Name</cbc:RegistrationName>
@@ -208,5 +215,5 @@
             <cbc:PriceAmount currencyID="EUR">100.00</cbc:PriceAmount>
         </cac:Price>
     </cac:InvoiceLine>
-   
+
 </Invoice>
