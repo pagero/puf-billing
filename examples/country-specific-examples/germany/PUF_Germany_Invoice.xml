@@ -68,6 +68,10 @@
             <cac:PartyLegalEntity>
                 <!-- BT-27 Seller Name -->
                 <cbc:RegistrationName>Supplier Registration Name</cbc:RegistrationName>
+                <!-- BT-30 Seller register number. No schemeID -->
+                <cbc:CompanyID>HRB 123456</cbc:CompanyID>
+                <!-- BT-33 Seller additional legal information -->
+                <cbc:CompanyLegalForm>Sitz City, Amtsgericht City, Geschäftsführer: John Doe</cbc:CompanyLegalForm>
             </cac:PartyLegalEntity>
             <!-- BG-6 SELLER CONTACT -->
             <cac:Contact>
