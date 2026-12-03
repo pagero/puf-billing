@@ -1,21 +1,27 @@
-In the following chapters you can see which elements and what type of information that is supported in PUF. 
+﻿In the following chapters, you can see which elements and what type of information are supported in PUF.
+In some cases, you will also find longer code snippets and implementation guidelines on how to properly provide the data.
+There is also a chapter with <<_examples,example files>> that can be useful when implementing PUF.
+ 
+If your ERP system can already create Invoices and CreditNotes in https://docs.oasis-open.org/ubl/UBL-2.1.html[Universal Business Language Version 2.1 (UBL 2.1)^], or if it can create a UBL-based format or CIUS such as http://docs.peppol.eu/poacc/billing/3.0[PEPPOL BIS Billing 3.0^], you can use this as a stepping stone when moving towards PUF.
 
-In some cases you will also get longer snippets of code and implementation guidelines in order how to properly provide the data. 
+==== How to develop PUF
 
-There is also a section with test files that can be useful when implementing PUF.
+1. Download the <<_xml_schemas,XML schemas>>.
+2. Follow the specification for how data should be mapped to the different elements. If you are moving from another UBL format, verify that your interpretation of the UBL elements mentioned in this specification is the same, and change the <<_namespaces>>.
+3. Make sure you have the correct <<_customization_and_profile_id>>.
+4. If elements from extensions are needed, see chapter <<_working_with_extensions>> for details on how this is implemented.
+5. Use the <<_excel_specification>> if needed to get a better view of the structure of the format.
+6. For countries that are in scope, check the <<_country_specifics>> chapter. In addition to following the general specification, make sure to review any additional or specific rules listed there for those countries.
+7. Ask your Thomson Reuters contact person to provide any relevant Country Compliance Report or Best Practice Content for the country or countries in scope.
+8. Use the <<_examples,example files>> to compare with your generated files and to confirm the structure and usage per scenario. Note that the example files are only examples and do not contain full data content.
+9. Use https://pagero.validex.net/en/login[Pagero Validex^] to validate the result before you start sending test files to Pagero Online.
 
-If your ERP system already can create Invoices and CreditNotes in https://docs.oasis-open.org/ubl/UBL-2.1.html[Universal Business Language Version 2.1 (UBL 2.1)^] or if your ERP system can create a UBL based format or CIUS such as http://docs.peppol.eu/poacc/billing/3.0/[PEPPOL BIS Billing 3.0^] you can easily use this as stepping stone when moving towards PUF.
+[NOTE]
+====
+In the XML schemas provided in chapter <<_xml_schemas>>, you will see the structure and the occurrences of every element available in PUF. +
 
-==== Moving from other UBL formats to PUF
+This specification does not include any cardinality, either from a schema perspective or from what is required in a specific legal domain, since this might differ depending on which country, region or business requirements you have to comply with. To know what information is sufficient to provide, you should first check the requirements from a legal and business perspective and then refer to this specification for where to provide this information. +
 
-1. Download the PUF <<_xml_schemas>>.
-2. Change namespaces (see chapter <<_namespaces>>).
-3. Verify that your interpretation of the UBL elements mentioned in this specification are the same.
-4. Change the Customization ID and Profile ID (see chapter <<_customization_and_profile_id>>).
-5. If elements from extensions are needed see chapter <<_working_with_extensions>> for details on how this is implemented.
-6. Before implementing additional elements available in PUF, validate the document with the XSD schema downloaded in step 1 above.
-
-NOTE: In the XML schemas provided in chapter <<_xml_schemas>> you will see the structure and the occurrences of every element available in PUF. +
-This specification will not include any cardinality from a schema perspective nor from what is required in a specific legal domain since this might differ depending on which specific country, region or business requirements you will have to comply with. In order to know what information is sufficient to provide you should first check what the requirements from a legal and business perspective and then refer to this specification on where to provide this information. +
-Also note that the elements and their sequence order provided in specification is done with the `Invoice` document type. +
-When using `CreditNote` please take note to use the separate XML schema provided for possible differences in element names or sequence order.
+Also note that the elements and their sequence order in this specification are described for the `Invoice` document type. +
+When using `CreditNote`, please use the separate XML schema provided, as there may be differences in element names or sequence order.
+====
