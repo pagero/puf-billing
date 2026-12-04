@@ -13,272 +13,220 @@ The list of supported countries/regions are updated continuously as PUF is devel
 
 The following list gives an overview of country support in PUF. 
 
-NOTE: The "Require ext:UBLExtensions"-column indicates whether or not the use of UBL extensions is required to be able to comply with the country requirements. Also note that this list covers billing scenarios. For information and supported countries where PUF can be used as a source for tax data reporting purposes see chapter: <<_puf_for_tax_data_reporting>>.
+NOTE: This list covers billing scenarios. For information and supported countries where PUF can be used as a source for tax data reporting purposes see chapter: <<_puf_for_tax_data_reporting>>.
 
 .Table of supported countries
 [%autowidth.stretch]
 |===
-|Country |Supported by PUF |Require ext:UBLExtensions? |Comment
+|Country |Supported by PUF |Comment
 
 |Andorra
 |*Yes*
-|*No*
 |
 
 |Australia
 |*Yes*
-|*No*
 |
 
 |Austria
 |*Yes*
-|*No*
 |
 
 |Belgium
 |*Yes*
-|*No*
 |
 
 |Bulgaria
 |*Yes*
-|*No*
 |
 
 |Canada
 |*Yes*
-|*No*
 |
 
 |Croatia
-|*Yes*
 |*Yes*
 |
 
 |Cyprus
 |*Yes*
-|*No*
 |
 
 |Denmark
 |*Yes*
-|*No*
 |
 
 |Egypt
-|*Yes*
 |*Yes*
 |
 
 |Estonia
 |*Yes*
-|*No*
 |
 
 |Finland
 |*Yes*
-|*No*
 |
 
 |France
-|*Yes*
 |*Yes*
 |
 
 |Germany
 |*Yes*
-|*No*
 |
 
 |Greece
 |*Yes*
-|*No*
 |
 
 |Hungary
-|*Yes*
 |*Yes*
 |
 
 |Iceland
 |*Yes*
-|*No*
 |
 
 |India
-|*Yes*
 |*Yes*
 |
 
 |Ireland
 |*Yes*
-|*No*
 |
 
 |Israel
-|*Yes*
 |*Yes*
 |Extension needed if BillingSoftware is to be provided (optional)
 
 |Italy
 |*Yes*
-|*Yes*
 |
 
 |Japan
 |*Yes*
-|*No*
 |
 
 |Latvia
 |*Yes*
-|*No*
 |
 
 |Liechtenstein
 |*Yes*
-|*No*
 |
 
 |Lithuania
 |*Yes*
-|*No*
 |
 
 |Luxembourg
 |*Yes*
-|*No*
 |
 
 |Malaysia
-|*Yes*
 |*Yes*
 |
 
 |Malta
 |*Yes*
-|*No*
 |
 
 |Monaco
 |*Yes*
-|*No*
 |
 
 |Netherlands
 |*Yes*
-|*No*
 |Only invoice and credit note support.
 
 |New Zealand
 |*Yes*
-|*No*
 |
 
 |Norway
 |*Yes*
-|*No*
 |
 
 |Oman
-|*Yes*
 |*Yes*
 |Peppol PINT OM billing and self-billing.
 
 |Philippines
 |*Yes*
-|*Yes*
 |
 
 |Poland
-|*Yes*
 |*Yes*
 |Only standard invoice and correction invocie support.
 
 |Portugal
 |*Yes*
-|*Yes*
 |
 
 |Romania
 |*Yes*
-|*No*
 |
 
 |Saudi Arabia
-|*Yes*
 |*Yes*
 |
 
 |Serbia
 |*Yes*
-|*No*
 |Only standard invoice, credit note and debit note support.
 
 |Singapore
 |*Yes*
-|*No*
 |
 
 |Slovakia
 |*Yes*
-|*No*
 |
 
 |South Africa
 |*Yes*
-|*No*
 |
 
 |Spain
 |*Yes*
-|*Yes*
 |
 
 |Spain (Basque Country)
-|*Yes*
 |*Yes*
 |Support for TicketBAI system in the Basque region. +
 Only support for invoice and credit.
 
 |Spain (VeriFactu)
 |*Yes*
-|*Yes*
 |Support for VeriFactu. +
 Only support for invoice and credit/correction.
 
 |Sweden
 |*Yes*
-|*No*
 |
 
 |Switzerland
 |*Yes*
-|*No*
 |
 
 |Türkiye
-|*Yes*
 |*Yes*
 |
 
 |United Arab Emirates
 |*Yes*
-|*Yes*
 |
 
 |United Kingdom
 |*Yes*
-|*No*
 |
 
 |United States
 |*Yes*
-|*No*
 |
 
 |Vietnam
-|*Yes*
 |*Yes*
 |Only support for 'new' Invoice.
 
