@@ -150,6 +150,12 @@ In India it's mandatory to define the type of supply relevant for the invoice, t
 |`SEZWP`
 |SEZ with payment.
 
+|`SEZWPA`
+|SEZ with payment for authorised operations.
+
+|`SEZWPNA`
+|SEZ with payment for non-authorised operations.
+
 |`SEZWOP`
 |SEZ without payment.
 
@@ -160,9 +166,14 @@ In India it's mandatory to define the type of supply relevant for the invoice, t
 |Export without payment.
 
 |`DEXP`
-|Direct Export.
+|Deemed Export.
 
 |===
+
+[NOTE]
+====
+`SEZWPA` and `SEZWPNA` can be used from 1 January 2027, when CBIC Notification No. 05/2026-Central Tax adds them to FORM GST INV-01 (e-invoice schema version 1.2). `SEZWP` is still listed in that version.
+====
 
 ==== IGST on intra state transaction
 
