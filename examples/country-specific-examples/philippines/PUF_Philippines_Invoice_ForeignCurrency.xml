@@ -12,6 +12,22 @@
                         <puf:Key>Ph_PTU</puf:Key>
                         <puf:Value>FP123456-011-0123456-00001</puf:Value>
                     </puf:RestrictedInformation>
+                    <!-- Date the Permit To Use was issued by the BIR, shown on the invoice with the PTU number and the series range -->
+                    <puf:RestrictedInformation>
+                        <puf:Key>Ph_PTUDateIssued</puf:Key>
+                        <puf:Value>2026-01-15</puf:Value>
+                    </puf:RestrictedInformation>
+                </puf:PageroExtension>
+            </ext:ExtensionContent>
+        </ext:UBLExtension>
+        <ext:UBLExtension>
+            <ext:ExtensionURI>urn:pagero:ExtensionComponent:1.0:PageroExtension:InvoiceSeries</ext:ExtensionURI>
+            <ext:ExtensionContent>
+                <puf:PageroExtension>
+                    <!-- Approved series range of the series the document number belongs to -->
+                    <puf:InvoiceSeries>
+                        <cbc:ID>PH-2026-000001-PH-2026-005000</cbc:ID>
+                    </puf:InvoiceSeries>
                 </puf:PageroExtension>
             </ext:ExtensionContent>
         </ext:UBLExtension>

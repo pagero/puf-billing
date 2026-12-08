@@ -102,7 +102,7 @@ Withholding tax amounts can be provided on <<_cacwithholdingtaxtotal,header leve
 The amount of creditable withholding tax, if applicable, must be shown as a separate item on the invoice (RR No. 6-2026). `cbc:PayableAmount` is the amount to be paid by the buyer after withholding.
 
 ==== Permit To Use (PTU)
-The PTU is the number issued by the Bureau of Internal Revenue allowing taxpayer's use of  Computerized Accounting System (CAS) and must be provided in the <<_restrictedinformation>> with key `Ph_PTU`.
+The PTU is the number issued by the Bureau of Internal Revenue allowing taxpayer's use of  Computerized Accounting System (CAS) and must be provided in the <<_restrictedinformation>> with key `Ph_PTU`. A system registered with an Acknowledgement Certificate provides its Acknowledgement Certificate Control Number (ACCN) in the same key.
 
 *Example* +
 _PTU example_
@@ -119,6 +119,57 @@ _PTU example_
                   <puf:Key>Ph_PTU</puf:Key>
                   <puf:Value>123456</puf:Value>
               </puf:RestrictedInformation>
+            </puf:PageroExtension>
+        </ext:ExtensionContent>
+    </ext:UBLExtension>
+  </ext:UBLExtensions>
+  <!-- Code omitted for clarity -->
+</Invoice>
+----
+
+==== PTU Issue Date
+The date the PTU or Acknowledgement Certificate was issued must be shown on the invoice together with the PTU number and the series range (RR No. 7-2024, Section 6(B)(21)). Provide it in the <<_restrictedinformation>> with key `Ph_PTUDateIssued`, in the format `YYYY-MM-DD`.
+
+*Example* +
+_PTU issue date example_
+[source,xml]
+----
+<Invoice>
+  <!-- Code omitted for clarity -->
+  <ext:UBLExtensions>
+    <ext:UBLExtension>
+        <ext:ExtensionURI>urn:pagero:ExtensionComponent:1.0:PageroExtension:RestrictedInformation</ext:ExtensionURI>
+        <ext:ExtensionContent>
+            <puf:PageroExtension>
+              <puf:RestrictedInformation>
+                  <puf:Key>Ph_PTUDateIssued</puf:Key>
+                  <puf:Value>2026-12-01</puf:Value>
+              </puf:RestrictedInformation>
+            </puf:PageroExtension>
+        </ext:ExtensionContent>
+    </ext:UBLExtension>
+  </ext:UBLExtensions>
+  <!-- Code omitted for clarity -->
+</Invoice>
+----
+
+==== Document series range
+The approved series range must be shown on the invoice (RR No. 7-2024, Section 6(B)(21)). Each type of invoice has its own series (RMC No. 77-2024, A18), so provide the range of the series the document belongs to, for example one range for invoices and another for credit notes. Provide it in `puf:InvoiceSeries/cbc:ID` of the <<_invoiceseries>> extension as the first and last serial number of the series as on the permit, with any prefix, joined by a hyphen, for example `SI000001-SI999999`.
+
+*Example* +
+_Series range example_
+[source,xml]
+----
+<Invoice>
+  <!-- Code omitted for clarity -->
+  <ext:UBLExtensions>
+    <ext:UBLExtension>
+        <ext:ExtensionURI>urn:pagero:ExtensionComponent:1.0:PageroExtension:InvoiceSeries</ext:ExtensionURI>
+        <ext:ExtensionContent>
+            <puf:PageroExtension>
+              <puf:InvoiceSeries>
+                  <cbc:ID>SI000001-SI999999</cbc:ID>
+              </puf:InvoiceSeries>
             </puf:PageroExtension>
         </ext:ExtensionContent>
     </ext:UBLExtension>
