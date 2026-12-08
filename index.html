@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="generator" content="Asciidoctor 2.0.23">
+<meta name="generator" content="Asciidoctor 2.0.26">
 <meta name="author" content="Copyright &copy; 2025, Pagero, Part of Thomson Reuters">
 <meta name="copyright" content="Pagero, Part of Thomson Reuters">
 <title>PUF Billing 2.0</title>
@@ -804,14 +804,16 @@ table.CodeRay td.code{padding:0 0 0 .75em}
 <li><a href="#_credit_note">5.12.3. Credit Note</a></li>
 <li><a href="#_withholding_tax_2">5.12.4. Withholding Tax</a></li>
 <li><a href="#_permit_to_use_ptu">5.12.5. Permit To Use (PTU)</a></li>
-<li><a href="#_seller_tax_status">5.12.6. Seller Tax Status</a></li>
-<li><a href="#_party_branch_code">5.12.7. Party Branch Code</a></li>
-<li><a href="#_invoice_type">5.12.8. Invoice Type</a></li>
-<li><a href="#_one_vat_category_per_invoice">5.12.9. One VAT category per invoice</a></li>
-<li><a href="#_foreign_currency">5.12.10. Foreign currency</a></li>
-<li><a href="#_item_description">5.12.11. Item description</a></li>
-<li><a href="#_allowance_reason_codes">5.12.12. Allowance reason codes</a></li>
-<li><a href="#_discount_holder_id_number">5.12.13. Discount holder ID number</a></li>
+<li><a href="#_ptu_issue_date">5.12.6. PTU Issue Date</a></li>
+<li><a href="#_document_series_range">5.12.7. Document series range</a></li>
+<li><a href="#_seller_tax_status">5.12.8. Seller Tax Status</a></li>
+<li><a href="#_party_branch_code">5.12.9. Party Branch Code</a></li>
+<li><a href="#_invoice_type">5.12.10. Invoice Type</a></li>
+<li><a href="#_one_vat_category_per_invoice">5.12.11. One VAT category per invoice</a></li>
+<li><a href="#_foreign_currency">5.12.12. Foreign currency</a></li>
+<li><a href="#_item_description">5.12.13. Item description</a></li>
+<li><a href="#_allowance_reason_codes">5.12.14. Allowance reason codes</a></li>
+<li><a href="#_discount_holder_id_number">5.12.15. Discount holder ID number</a></li>
 </ul>
 </li>
 <li><a href="#_poland">5.13. Poland</a>
@@ -16171,7 +16173,7 @@ Invoice being corrected for 'other' reason</em></p>
 <div class="sect3">
 <h4 id="_permit_to_use_ptu"><a class="anchor" href="#_permit_to_use_ptu"></a><a class="link" href="#_permit_to_use_ptu">5.12.5. Permit To Use (PTU)</a></h4>
 <div class="paragraph">
-<p>The PTU is the number issued by the Bureau of Internal Revenue allowing taxpayer&#8217;s use of  Computerized Accounting System (CAS) and must be provided in the <a href="#_restrictedinformation">RestrictedInformation</a> with key <code>Ph_PTU</code>.</p>
+<p>The PTU is the number issued by the Bureau of Internal Revenue allowing taxpayer&#8217;s use of  Computerized Accounting System (CAS) and must be provided in the <a href="#_restrictedinformation">RestrictedInformation</a> with key <code>Ph_PTU</code>. A system registered with an Acknowledgement Certificate provides its Acknowledgement Certificate Control Number (ACCN) in the same key.</p>
 </div>
 <div class="paragraph">
 <p><strong>Example</strong><br>
@@ -16200,7 +16202,68 @@ Invoice being corrected for 'other' reason</em></p>
 </div>
 </div>
 <div class="sect3">
-<h4 id="_seller_tax_status"><a class="anchor" href="#_seller_tax_status"></a><a class="link" href="#_seller_tax_status">5.12.6. Seller Tax Status</a></h4>
+<h4 id="_ptu_issue_date"><a class="anchor" href="#_ptu_issue_date"></a><a class="link" href="#_ptu_issue_date">5.12.6. PTU Issue Date</a></h4>
+<div class="paragraph">
+<p>The date the PTU or Acknowledgement Certificate was issued must be shown on the invoice together with the PTU number and the series range (RR No. 7-2024, Section 6(B)(21)). Provide it in the <a href="#_restrictedinformation">RestrictedInformation</a> with key <code>Ph_PTUDateIssued</code>, in the format <code>YYYY-MM-DD</code>.</p>
+</div>
+<div class="paragraph">
+<p><strong>Example</strong><br>
+<em>PTU issue date example</em></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="xml"><span class="tag">&lt;Invoice&gt;</span>
+  <span class="comment">&lt;!-- Code omitted for clarity --&gt;</span>
+  <span class="tag">&lt;ext:UBLExtensions&gt;</span>
+    <span class="tag">&lt;ext:UBLExtension&gt;</span>
+        <span class="tag">&lt;ext:ExtensionURI&gt;</span>urn:pagero:ExtensionComponent:1.0:PageroExtension:RestrictedInformation<span class="tag">&lt;/ext:ExtensionURI&gt;</span>
+        <span class="tag">&lt;ext:ExtensionContent&gt;</span>
+            <span class="tag">&lt;puf:PageroExtension&gt;</span>
+              <span class="tag">&lt;puf:RestrictedInformation&gt;</span>
+                  <span class="tag">&lt;puf:Key&gt;</span>Ph_PTUDateIssued<span class="tag">&lt;/puf:Key&gt;</span>
+                  <span class="tag">&lt;puf:Value&gt;</span>2026-12-01<span class="tag">&lt;/puf:Value&gt;</span>
+              <span class="tag">&lt;/puf:RestrictedInformation&gt;</span>
+            <span class="tag">&lt;/puf:PageroExtension&gt;</span>
+        <span class="tag">&lt;/ext:ExtensionContent&gt;</span>
+    <span class="tag">&lt;/ext:UBLExtension&gt;</span>
+  <span class="tag">&lt;/ext:UBLExtensions&gt;</span>
+  <span class="comment">&lt;!-- Code omitted for clarity --&gt;</span>
+<span class="tag">&lt;/Invoice&gt;</span></code></pre>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_document_series_range"><a class="anchor" href="#_document_series_range"></a><a class="link" href="#_document_series_range">5.12.7. Document series range</a></h4>
+<div class="paragraph">
+<p>The approved series range must be shown on the invoice (RR No. 7-2024, Section 6(B)(21)). Each type of invoice has its own series (RMC No. 77-2024, A18), so provide the range of the series the document belongs to, for example one range for invoices and another for credit notes. Provide it in <code>puf:InvoiceSeries/cbc:ID</code> of the <a href="#_invoiceseries">InvoiceSeries</a> extension as the first and last serial number of the series as on the permit, with any prefix, joined by a hyphen, for example <code>SI000001-SI999999</code>.</p>
+</div>
+<div class="paragraph">
+<p><strong>Example</strong><br>
+<em>Series range example</em></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="xml"><span class="tag">&lt;Invoice&gt;</span>
+  <span class="comment">&lt;!-- Code omitted for clarity --&gt;</span>
+  <span class="tag">&lt;ext:UBLExtensions&gt;</span>
+    <span class="tag">&lt;ext:UBLExtension&gt;</span>
+        <span class="tag">&lt;ext:ExtensionURI&gt;</span>urn:pagero:ExtensionComponent:1.0:PageroExtension:InvoiceSeries<span class="tag">&lt;/ext:ExtensionURI&gt;</span>
+        <span class="tag">&lt;ext:ExtensionContent&gt;</span>
+            <span class="tag">&lt;puf:PageroExtension&gt;</span>
+              <span class="tag">&lt;puf:InvoiceSeries&gt;</span>
+                  <span class="tag">&lt;cbc:ID&gt;</span>SI000001-SI999999<span class="tag">&lt;/cbc:ID&gt;</span>
+              <span class="tag">&lt;/puf:InvoiceSeries&gt;</span>
+            <span class="tag">&lt;/puf:PageroExtension&gt;</span>
+        <span class="tag">&lt;/ext:ExtensionContent&gt;</span>
+    <span class="tag">&lt;/ext:UBLExtension&gt;</span>
+  <span class="tag">&lt;/ext:UBLExtensions&gt;</span>
+  <span class="comment">&lt;!-- Code omitted for clarity --&gt;</span>
+<span class="tag">&lt;/Invoice&gt;</span></code></pre>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_seller_tax_status"><a class="anchor" href="#_seller_tax_status"></a><a class="link" href="#_seller_tax_status">5.12.8. Seller Tax Status</a></h4>
 <div class="paragraph">
 <p>Seller Tax Status or Seller Type can be VAT registered, Non-VAT registered or Registered Business Enterprise.<br>
 Allowed values: 0, 1 or 2.<br></p>
@@ -16218,7 +16281,7 @@ Allowed values: 0, 1 or 2.<br></p>
 </div>
 </div>
 <div class="sect3">
-<h4 id="_party_branch_code"><a class="anchor" href="#_party_branch_code"></a><a class="link" href="#_party_branch_code">5.12.7. Party Branch Code</a></h4>
+<h4 id="_party_branch_code"><a class="anchor" href="#_party_branch_code"></a><a class="link" href="#_party_branch_code">5.12.9. Party Branch Code</a></h4>
 <div class="paragraph">
 <p>The Party extension should be used to provide the code that identifies a headquarters or branch office.</p>
 </div>
@@ -16273,7 +16336,7 @@ Allowed values: 0, 1 or 2.<br></p>
 </div>
 </div>
 <div class="sect3">
-<h4 id="_invoice_type"><a class="anchor" href="#_invoice_type"></a><a class="link" href="#_invoice_type">5.12.8. Invoice Type</a></h4>
+<h4 id="_invoice_type"><a class="anchor" href="#_invoice_type"></a><a class="link" href="#_invoice_type">5.12.10. Invoice Type</a></h4>
 <div class="paragraph">
 <p>The type code alone decides how a document is reported to the BIR. The <code>name</code> attribute of the type code is not used.</p>
 </div>
@@ -16324,13 +16387,13 @@ Allowed values: 0, 1 or 2.<br></p>
 </div>
 </div>
 <div class="sect3">
-<h4 id="_one_vat_category_per_invoice"><a class="anchor" href="#_one_vat_category_per_invoice"></a><a class="link" href="#_one_vat_category_per_invoice">5.12.9. One VAT category per invoice</a></h4>
+<h4 id="_one_vat_category_per_invoice"><a class="anchor" href="#_one_vat_category_per_invoice"></a><a class="link" href="#_one_vat_category_per_invoice">5.12.11. One VAT category per invoice</a></h4>
 <div class="paragraph">
 <p>An invoice can carry only one VAT category: <code>S</code> (VATable), <code>Z</code> (zero-rated) or <code>E</code> (VAT exempt). A source document that mixes them must be split into separate invoices, each with its own invoice number, before it is sent.</p>
 </div>
 </div>
 <div class="sect3">
-<h4 id="_foreign_currency"><a class="anchor" href="#_foreign_currency"></a><a class="link" href="#_foreign_currency">5.12.10. Foreign currency</a></h4>
+<h4 id="_foreign_currency"><a class="anchor" href="#_foreign_currency"></a><a class="link" href="#_foreign_currency">5.12.12. Foreign currency</a></h4>
 <div class="paragraph">
 <p>Every amount on the invoice is in Philippine pesos, so <code>cbc:DocumentCurrencyCode</code> is <code>PHP</code> also for a sale made in a foreign currency (BIR EIS e-invoice JSON File Format v2.1). For such a sale, also provide the foreign currency, the exchange rate and the total amount in the foreign currency as shown on the invoice:</p>
 </div>
@@ -16405,13 +16468,13 @@ Allowed values: 0, 1 or 2.<br></p>
 </div>
 </div>
 <div class="sect3">
-<h4 id="_item_description"><a class="anchor" href="#_item_description"></a><a class="link" href="#_item_description">5.12.11. Item description</a></h4>
+<h4 id="_item_description"><a class="anchor" href="#_item_description"></a><a class="link" href="#_item_description">5.12.13. Item description</a></h4>
 <div class="paragraph">
 <p>Provide an item description (<code>cac:Item/cbc:Description</code>) on every invoice line, for example size or color, or the nature of the service.</p>
 </div>
 </div>
 <div class="sect3">
-<h4 id="_allowance_reason_codes"><a class="anchor" href="#_allowance_reason_codes"></a><a class="link" href="#_allowance_reason_codes">5.12.12. Allowance reason codes</a></h4>
+<h4 id="_allowance_reason_codes"><a class="anchor" href="#_allowance_reason_codes"></a><a class="link" href="#_allowance_reason_codes">5.12.14. Allowance reason codes</a></h4>
 <div class="paragraph">
 <p>The following codes are supported for discounts in Philippines. See also <a href="https://pagero.github.io/puf-code-lists/#_allowance_reason_codes_philippines" target="_blank" rel="noopener">Allowance reason codes Philippines</a>.</p>
 </div>
@@ -16459,7 +16522,7 @@ Allowed values: 0, 1 or 2.<br></p>
 </table>
 </div>
 <div class="sect3">
-<h4 id="_discount_holder_id_number"><a class="anchor" href="#_discount_holder_id_number"></a><a class="link" href="#_discount_holder_id_number">5.12.13. Discount holder ID number</a></h4>
+<h4 id="_discount_holder_id_number"><a class="anchor" href="#_discount_holder_id_number"></a><a class="link" href="#_discount_holder_id_number">5.12.15. Discount holder ID number</a></h4>
 <div class="paragraph">
 <p>When a discount is given to a senior citizen, a person with disability, a national athlete or coach, a solo parent, or a Medal of Valor awardee or dependent, the invoice must show the buyer&#8217;s ID number (RR No. 7-2024, Section 6(B)(18)). Provide it on the buyer&#8217;s <code>cac:PartyIdentification/cbc:ID</code>, with <code>@schemeID</code> set to the matching code in <a href="https://pagero.github.io/puf-code-lists/#_identification_scheme_philippines" target="_blank" rel="noopener">Identification scheme Philippines</a>.</p>
 </div>

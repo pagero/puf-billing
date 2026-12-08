@@ -42,6 +42,11 @@ bank details.
 - The credit note and the corrective invoice are corrections. Both refer to the original
   by invoice number, issue date, reason code and the 24-character BIR e-invoice unique ID
   returned in the PUF Clearance Notification.
+- Every example gives the Permit To Use number (`Ph_PTU`), the date it was issued
+  (`Ph_PTUDateIssued`, `YYYY-MM-DD`) and the series range of the document's own series
+  (`puf:InvoiceSeries/cbc:ID`), which a CAS invoice must show. The range is the first and
+  last serial number of the series, with any prefix, joined by a hyphen. Each invoice type
+  has its own series, so the credit note carries a credit note range.
 - Not covered: local sales of Registered Business Enterprises, discounts to senior
   citizens and other discount holders, and CRM/POS documents.
 
@@ -59,6 +64,7 @@ bank details.
 | Item description | Provided on every line | Same | CAS sheet, No. 29 |
 | Transport documents | Airway bill and bill of lading number and date, for exporters | Same | CAS sheet, No. 24 to 27 |
 | PTU number | Seller's Permit To Use number | Same | CAS sheet, No. 54 |
+| PTU number, date issued and series range | Given with the PTU number; the series range is the one of the document's own invoice type, first and last serial number joined by a hyphen | RR No. 7-2024 Section 6(B)(21), RMC No. 77-2024 | RR No. 7-2024 page 14, bottom portion (i) to (iii); RMC No. 77-2024 A18, page 7 |
 | Currency | All amounts in PHP; a foreign currency sale adds the currency, the rate and the amount in that currency as shown on the invoice | Same | CAS sheet, item list note ("The monetary unit of all amounts on e-Invoices is Philippine peso") and No. 51 to 53 (Foreign Currency Information) |
 | VAT rate | 12% | National Internal Revenue Code, as amended | Sections 106(A) and 108(A) |
 | Zero-rated export | 0% on the sale and shipment of goods abroad | Same | Section 106(A)(2)(a) |
@@ -74,10 +80,15 @@ Sources:
   issued 2026-09-22.
 - [National Internal Revenue Code](https://www.bir.gov.ph/tax-code), BIR consolidated text.
 - [Revenue Regulations No. 6-2026](https://bir-cdn.bir.gov.ph/BIR/pdf/RR%20No.%206-2026.pdf).
+- [Revenue Regulations No. 7-2024](https://bir-cdn.bir.gov.ph/BIR/pdf/RR%20No.%207-%202024.pdf),
+  Section 6(B)(21), page 14 of 17.
+- [Revenue Memorandum Circular No. 77-2024](https://bir-cdn.bir.gov.ph/BIR/pdf/RMC%20No.%2077-2024.pdf),
+  A18, page 7.
 
 ## Validation
 
-Checked 2026-10-22: every file passes the PUF XSD and the PUF Schematron. The BIR
+Checked 2026-10-22, and again 2026-12-08 after the PTU date issued and the series range
+were added: every file passes the PUF XSD and the PUF Schematron. The BIR
 document type, transaction classification, withholding, foreign currency and totals
 derived from each example match the scenario above, and the amounts reconcile under the
 field definitions in the JSON File Format v2.1.
