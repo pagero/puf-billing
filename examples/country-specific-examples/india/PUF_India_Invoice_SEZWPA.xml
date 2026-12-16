@@ -41,6 +41,9 @@
             <cac:PartyIdentification>
                 <cbc:ID schemeID="IN:GSTIN">01AAAAA0000A1Z5</cbc:ID>
             </cac:PartyIdentification>
+            <cac:PartyName>
+                <cbc:Name>Supplier Trading Name</cbc:Name>
+            </cac:PartyName>
             <cac:PostalAddress>
                 <cbc:StreetName>Street 1</cbc:StreetName>
                 <cbc:CityName>Jammu</cbc:CityName>
@@ -65,6 +68,9 @@
             <cac:PartyIdentification>
                 <cbc:ID schemeID="IN:GSTIN">29AAAAA3212A1AA</cbc:ID>
             </cac:PartyIdentification>
+            <cac:PartyName>
+                <cbc:Name>SEZ Unit Buyer Trading Name</cbc:Name>
+            </cac:PartyName>
             <cac:PostalAddress>
                 <cbc:StreetName>Street 52</cbc:StreetName>
                 <cbc:CityName>Bengaluru</cbc:CityName>
@@ -79,6 +85,9 @@
                 <cbc:RegistrationName>SEZ Unit Buyer Name</cbc:RegistrationName>
                 <cbc:CompanyID schemeID="IN:PAN">AAAAA3212A</cbc:CompanyID>
             </cac:PartyLegalEntity>
+            <cac:Contact>
+                <cbc:ElectronicMail>buyer@example.com</cbc:ElectronicMail>
+            </cac:Contact>
         </cac:Party>
     </cac:AccountingCustomerParty>
     <cac:Delivery>

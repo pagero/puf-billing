@@ -757,7 +757,8 @@ table.CodeRay td.code{padding:0 0 0 .75em}
 <li><a href="#_tax_type_scheme_2">5.8.4. Tax type scheme</a></li>
 <li><a href="#_hsn_code">5.8.5. HSN code</a></li>
 <li><a href="#_supply_type">5.8.6. Supply type</a></li>
-<li><a href="#_igst_on_intra_state_transaction">5.8.7. IGST on intra state transaction</a></li>
+<li><a href="#_reverse_charge_supplies">5.8.7. Reverse charge supplies</a></li>
+<li><a href="#_igst_on_intra_state_transaction">5.8.8. IGST on intra state transaction</a></li>
 </ul>
 </li>
 <li><a href="#_italy">5.9. Italy</a>
@@ -14782,6 +14783,14 @@ The post code or PIN code as referred to in India must exist on all parties and 
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>DEXP</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Deemed Export.</p></td>
 </tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>RCMDOM</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Domestic supply from an unregistered supplier, where the buyer pays the tax under reverse charge. See <a href="#_reverse_charge_supplies">Reverse charge supplies</a>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>RCMIMP</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Import of services, where the buyer pays the tax under reverse charge. See <a href="#_reverse_charge_supplies">Reverse charge supplies</a>.</p></td>
+</tr>
 </tbody>
 </table>
 <div class="admonitionblock note">
@@ -14800,7 +14809,133 @@ The post code or PIN code as referred to in India must exist on all parties and 
 </div>
 </div>
 <div class="sect3">
-<h4 id="_igst_on_intra_state_transaction"><a class="anchor" href="#_igst_on_intra_state_transaction"></a><a class="link" href="#_igst_on_intra_state_transaction">5.8.7. IGST on intra state transaction</a></h4>
+<h4 id="_reverse_charge_supplies"><a class="anchor" href="#_reverse_charge_supplies"></a><a class="link" href="#_reverse_charge_supplies">5.8.7. Reverse charge supplies</a></h4>
+<div class="paragraph">
+<p>The supply types <code>RCMDOM</code> and <code>RCMIMP</code> are used when the buyer, not the supplier, is liable for the tax under reverse charge. The buyer registers the invoice on the IRP, and the supplier is always unregistered.</p>
+</div>
+<div class="paragraph">
+<p>The following applies to both supply types:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The buyer is identified with its GSTIN, see Party identification above.</p>
+</li>
+<li>
+<p>The supplier is unregistered, do not provide a GSTIN for the supplier.</p>
+</li>
+</ul>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 33.3333%;">
+<col style="width: 33.3334%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Rule</th>
+<th class="tableblock halign-left valign-top"><code>RCMDOM</code></th>
+<th class="tableblock halign-left valign-top"><code>RCMIMP</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Supplier</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Unregistered supplier in India. The address must contain a state code and a PIN code, see Party address information above.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Supplier outside India. No Indian state code or PIN code is needed.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Reverse charge</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Tax category <code>AE</code> must be used on the tax lines, it marks the invoice as reverse charge.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Tax category <code>AE</code> on the tax lines, as in the example.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Self-billing</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Not required.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Required. Set <code>puf:SelfBilled</code> to <code>true</code>, see <a href="#_self_billing_indicator">Self Billing Indicator</a>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Goods and services</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Goods and services.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Services only. Each line must have item type <code>SERVICE</code> and a service accounting code (SAC) as HSN code.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Country of origin</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Not applicable.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Required on each line in <code>cac:Item/cac:OriginCountry/cbc:IdentificationCode</code>, and must be a country outside India.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p><strong>Example</strong><br>
+<em>Import of services, the elements specific to `RCMIMP`</em></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="xml"><span class="tag">&lt;Invoice&gt;</span>
+  <span class="tag">&lt;ext:UBLExtensions&gt;</span>
+    <span class="tag">&lt;ext:UBLExtension&gt;</span>
+      <span class="tag">&lt;ext:ExtensionURI&gt;</span>urn:pagero:ExtensionComponent:1.0:PageroExtension:SupplyType<span class="tag">&lt;/ext:ExtensionURI&gt;</span>
+      <span class="tag">&lt;ext:ExtensionContent&gt;</span>
+        <span class="tag">&lt;puf:PageroExtension&gt;</span>
+          <span class="tag">&lt;puf:SupplyType&gt;</span>
+            <span class="tag">&lt;puf:Code&gt;</span>RCMIMP<span class="tag">&lt;/puf:Code&gt;</span><i class="conum" data-value="1"></i><b>(1)</b>
+          <span class="tag">&lt;/puf:SupplyType&gt;</span>
+        <span class="tag">&lt;/puf:PageroExtension&gt;</span>
+      <span class="tag">&lt;/ext:ExtensionContent&gt;</span>
+    <span class="tag">&lt;/ext:UBLExtension&gt;</span>
+    <span class="tag">&lt;ext:UBLExtension&gt;</span>
+      <span class="tag">&lt;ext:ExtensionURI&gt;</span>urn:pagero:ExtensionComponent:1.0:PageroExtension:SelfBilled<span class="tag">&lt;/ext:ExtensionURI&gt;</span>
+      <span class="tag">&lt;ext:ExtensionContent&gt;</span>
+        <span class="tag">&lt;puf:PageroExtension&gt;</span>
+          <span class="tag">&lt;puf:SelfBilled&gt;</span>true<span class="tag">&lt;/puf:SelfBilled&gt;</span><i class="conum" data-value="2"></i><b>(2)</b>
+        <span class="tag">&lt;/puf:PageroExtension&gt;</span>
+      <span class="tag">&lt;/ext:ExtensionContent&gt;</span>
+    <span class="tag">&lt;/ext:UBLExtension&gt;</span>
+  <span class="tag">&lt;/ext:UBLExtensions&gt;</span>
+  <span class="comment">&lt;!-- Code omitted for clarity --&gt;</span>
+  <span class="tag">&lt;cac:InvoiceLine&gt;</span>
+    <span class="comment">&lt;!-- Code omitted for clarity --&gt;</span>
+    <span class="tag">&lt;cac:Item&gt;</span>
+      <span class="comment">&lt;!-- Code omitted for clarity --&gt;</span>
+      <span class="tag">&lt;cac:OriginCountry&gt;</span>
+        <span class="tag">&lt;cbc:IdentificationCode&gt;</span>US<span class="tag">&lt;/cbc:IdentificationCode&gt;</span><i class="conum" data-value="3"></i><b>(3)</b>
+      <span class="tag">&lt;/cac:OriginCountry&gt;</span>
+      <span class="tag">&lt;cac:CommodityClassification&gt;</span>
+        <span class="tag">&lt;cbc:ItemClassificationCode</span> <span class="attribute-name">listID</span>=<span class="string"><span class="delimiter">&quot;</span><span class="content">HS</span><span class="delimiter">&quot;</span></span><span class="tag">&gt;</span>998313<span class="tag">&lt;/cbc:ItemClassificationCode&gt;</span><i class="conum" data-value="4"></i><b>(4)</b>
+      <span class="tag">&lt;/cac:CommodityClassification&gt;</span>
+    <span class="tag">&lt;/cac:Item&gt;</span>
+  <span class="tag">&lt;/cac:InvoiceLine&gt;</span>
+<span class="tag">&lt;/Invoice&gt;</span></code></pre>
+</div>
+</div>
+<div class="colist arabic">
+<table>
+<tr>
+<td><i class="conum" data-value="1"></i><b>1</b></td>
+<td>Supply type for import of services.</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="2"></i><b>2</b></td>
+<td>The document is self-billed.</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="3"></i><b>3</b></td>
+<td>Country of origin of the service, outside India.</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="4"></i><b>4</b></td>
+<td>Service accounting code (SAC).</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>Complete examples can be found in the examples folder: <code>PUF_India_Invoice_RCMDOM.xml</code> and <code>PUF_India_Invoice_RCMIMP.xml</code>.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_igst_on_intra_state_transaction"><a class="anchor" href="#_igst_on_intra_state_transaction"></a><a class="link" href="#_igst_on_intra_state_transaction">5.8.8. IGST on intra state transaction</a></h4>
 <div class="paragraph">
 <p>In some cases IGST is applicable on intra state supplies, in order to indicate this a true or false flag must be set in element <code>puf:IGSTOnIntra</code> which can be found <a href="#_igstonintra">here</a>.</p>
 </div>

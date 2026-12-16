@@ -168,12 +168,99 @@ In India it's mandatory to define the type of supply relevant for the invoice, t
 |`DEXP`
 |Deemed Export.
 
+|`RCMDOM`
+|Domestic supply from an unregistered supplier, where the buyer pays the tax under reverse charge. See <<_reverse_charge_supplies, Reverse charge supplies>>.
+
+|`RCMIMP`
+|Import of services, where the buyer pays the tax under reverse charge. See <<_reverse_charge_supplies, Reverse charge supplies>>.
+
 |===
 
 [NOTE]
 ====
 `SEZWPA` and `SEZWPNA` can be used from 1 January 2027, when CBIC Notification No. 05/2026-Central Tax adds them to FORM GST INV-01 (e-invoice schema version 1.2). `SEZWP` is still listed in that version.
 ====
+
+==== Reverse charge supplies
+
+The supply types `RCMDOM` and `RCMIMP` are used when the buyer, not the supplier, is liable for the tax under reverse charge. The buyer registers the invoice on the IRP, and the supplier is always unregistered.
+
+The following applies to both supply types:
+
+* The buyer is identified with its GSTIN, see Party identification above.
+* The supplier is unregistered, do not provide a GSTIN for the supplier.
+
+|===
+|Rule |`RCMDOM` |`RCMIMP`
+
+|Supplier
+|Unregistered supplier in India. The address must contain a state code and a PIN code, see Party address information above.
+|Supplier outside India. No Indian state code or PIN code is needed.
+
+|Reverse charge
+|Tax category `AE` must be used on the tax lines, it marks the invoice as reverse charge.
+|Tax category `AE` on the tax lines, as in the example.
+
+|Self-billing
+|Not required.
+|Required. Set `puf:SelfBilled` to `true`, see <<_self_billing_indicator, Self Billing Indicator>>.
+
+|Goods and services
+|Goods and services.
+|Services only. Each line must have item type `SERVICE` and a service accounting code (SAC) as HSN code.
+
+|Country of origin
+|Not applicable.
+|Required on each line in `cac:Item/cac:OriginCountry/cbc:IdentificationCode`, and must be a country outside India.
+
+|===
+
+*Example* +
+_Import of services, the elements specific to `RCMIMP`_
+[source,xml]
+----
+<Invoice>
+  <ext:UBLExtensions>
+    <ext:UBLExtension>
+      <ext:ExtensionURI>urn:pagero:ExtensionComponent:1.0:PageroExtension:SupplyType</ext:ExtensionURI>
+      <ext:ExtensionContent>
+        <puf:PageroExtension>
+          <puf:SupplyType>
+            <puf:Code>RCMIMP</puf:Code><!--1-->
+          </puf:SupplyType>
+        </puf:PageroExtension>
+      </ext:ExtensionContent>
+    </ext:UBLExtension>
+    <ext:UBLExtension>
+      <ext:ExtensionURI>urn:pagero:ExtensionComponent:1.0:PageroExtension:SelfBilled</ext:ExtensionURI>
+      <ext:ExtensionContent>
+        <puf:PageroExtension>
+          <puf:SelfBilled>true</puf:SelfBilled><!--2-->
+        </puf:PageroExtension>
+      </ext:ExtensionContent>
+    </ext:UBLExtension>
+  </ext:UBLExtensions>
+  <!-- Code omitted for clarity -->
+  <cac:InvoiceLine>
+    <!-- Code omitted for clarity -->
+    <cac:Item>
+      <!-- Code omitted for clarity -->
+      <cac:OriginCountry>
+        <cbc:IdentificationCode>US</cbc:IdentificationCode><!--3-->
+      </cac:OriginCountry>
+      <cac:CommodityClassification>
+        <cbc:ItemClassificationCode listID="HS">998313</cbc:ItemClassificationCode><!--4-->
+      </cac:CommodityClassification>
+    </cac:Item>
+  </cac:InvoiceLine>
+</Invoice>
+----
+<1> Supply type for import of services.
+<2> The document is self-billed.
+<3> Country of origin of the service, outside India.
+<4> Service accounting code (SAC).
+
+Complete examples can be found in the examples folder: `PUF_India_Invoice_RCMDOM.xml` and `PUF_India_Invoice_RCMIMP.xml`.
 
 ==== IGST on intra state transaction
 
