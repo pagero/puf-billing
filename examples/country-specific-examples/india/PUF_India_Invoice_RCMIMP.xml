@@ -51,7 +51,6 @@
                 <!-- The supplier is outside India, no Indian state code or PIN code is needed -->
                 <cbc:StreetName>1 Market Street</cbc:StreetName>
                 <cbc:CityName>San Francisco</cbc:CityName>
-                <cbc:PostalZone>94105</cbc:PostalZone>
                 <cac:Country>
                     <cbc:IdentificationCode>US</cbc:IdentificationCode>
                     <cbc:Name>United States</cbc:Name>
