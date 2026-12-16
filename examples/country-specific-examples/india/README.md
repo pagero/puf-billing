@@ -21,7 +21,7 @@ The country specific rules are described in the [India section](https://pagero.g
 
 - **Supply type** is mandatory and is set with the `SupplyType` extension (`puf:SupplyType/puf:Code`).
 - **Place of supply** is sent as a `RestrictedInformation` extension with key `POS`.
-- **Parties** are identified with `IN:GSTIN` in `cac:PartyIdentification` and `IN:PAN` in `cac:PartyLegalEntity/cbc:CompanyID`. Each Indian party has a two digit state code in `cbc:CountrySubentityCode` and a PIN code in `cbc:PostalZone`.
+- **Parties** are identified with `IN:GSTIN` in `cac:PartyIdentification` and `IN:PAN` in `cac:PartyLegalEntity/cbc:CompanyID`. Each Indian party has a two digit state code in `cbc:CountrySubentityCode` and a PIN code in `cbc:PostalZone`. Seller and buyer also have a trading name in `cac:PartyName/cbc:Name`, and the buyer has a contact email in `cac:Contact/cbc:ElectronicMail`, which is used to distribute the document.
 - **Items** carry an HSN code (goods) or a service accounting code (services) in `cbc:ItemClassificationCode` with `listID="HS"`.
 - **Currency** is INR.
 
@@ -37,7 +37,7 @@ Debit note sent as an `Invoice` with type code `383`. It refers to the preceding
 
 ### PUF_India_Export.xml
 
-Export with payment of tax (`EXPWP`). The buyer is outside India and the tax is IGST.
+Export with payment of tax (`EXPWP`). The buyer is outside India, so the buyer GSTIN is `URP` and the place of supply is `96`. The tax is IGST.
 
 ### PUF_India_Invoice_SEZWP.xml, PUF_India_Invoice_SEZWPA.xml and PUF_India_Invoice_SEZWPNA.xml
 

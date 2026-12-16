@@ -39,6 +39,9 @@
     <cac:AccountingSupplierParty>
         <!-- The supplier is unregistered, no GSTIN is provided -->
         <cac:Party>
+            <cac:PartyName>
+                <cbc:Name>Unregistered Supplier Trading Name</cbc:Name>
+            </cac:PartyName>
             <cac:PostalAddress>
                 <cbc:StreetName>Street 1</cbc:StreetName>
                 <cbc:CityName>Lucknow</cbc:CityName>
@@ -61,6 +64,9 @@
             <cac:PartyIdentification>
                 <cbc:ID schemeID="IN:GSTIN">09AAAAA3212A1AA</cbc:ID>
             </cac:PartyIdentification>
+            <cac:PartyName>
+                <cbc:Name>Buyer Trading Name</cbc:Name>
+            </cac:PartyName>
             <cac:PostalAddress>
                 <cbc:StreetName>Street 52</cbc:StreetName>
                 <cbc:CityName>Noida</cbc:CityName>
@@ -75,6 +81,9 @@
                 <cbc:RegistrationName>Buyer Name</cbc:RegistrationName>
                 <cbc:CompanyID schemeID="IN:PAN">AAAAA3212A</cbc:CompanyID>
             </cac:PartyLegalEntity>
+            <cac:Contact>
+                <cbc:ElectronicMail>buyer@example.com</cbc:ElectronicMail>
+            </cac:Contact>
         </cac:Party>
     </cac:AccountingCustomerParty>
     <cac:Delivery>
