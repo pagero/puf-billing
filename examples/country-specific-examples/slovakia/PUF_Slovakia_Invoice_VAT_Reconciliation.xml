@@ -27,7 +27,7 @@
     <cbc:DueDate>2026-06-03</cbc:DueDate>
     <!-- BT-3 Invoice type code -->
     <cbc:InvoiceTypeCode>380</cbc:InvoiceTypeCode>
-    <!-- BT-22 Invoice note (mandatory in SK BP) -->
+    <!-- BT-22 Invoice note (conditionally mandatory in SK BP) -->
     <cbc:Note>Dodanie kancelarskych potrieb. Ceny su evidovane vratane DPH (reverzny vypocet DPH).</cbc:Note>
     <!-- BT-5 Invoice currency code -->
     <cbc:DocumentCurrencyCode>EUR</cbc:DocumentCurrencyCode>
@@ -36,8 +36,8 @@
     <!-- BG-4 Seller -->
     <cac:AccountingSupplierParty>
         <cac:Party>
-            <!-- BT-34 Seller electronic address (Peppol EAS 0158 = Slovak ICO) -->
-            <cbc:EndpointID schemeID="0158">36045612</cbc:EndpointID>
+            <!-- BT-34 Seller electronic address (Peppol EAS 0245 = 10-digit Slovak DIC, per SK PASR v1.1 §1) -->
+            <cbc:EndpointID schemeID="0245">2020317068</cbc:EndpointID>
             <!-- BT-28 Seller trading name -->
             <cac:PartyName>
                 <cbc:Name>Dunaj Dodavatel s.r.o.</cbc:Name>
@@ -83,8 +83,8 @@
     <cac:AccountingCustomerParty>
         <cbc:SupplierAssignedAccountID>SK-CUST-001</cbc:SupplierAssignedAccountID>
         <cac:Party>
-            <!-- BT-49 Buyer electronic address (Peppol EAS 0158 = Slovak ICO) -->
-            <cbc:EndpointID schemeID="0158">31654987</cbc:EndpointID>
+            <!-- BT-49 Buyer electronic address (Peppol EAS 0245 = 10-digit Slovak DIC, per SK PASR v1.1 §1) -->
+            <cbc:EndpointID schemeID="0245">2023654987</cbc:EndpointID>
             <!-- BT-45 Buyer trading name -->
             <cac:PartyName>
                 <cbc:Name>Karpaty Odberatel s.r.o.</cbc:Name>

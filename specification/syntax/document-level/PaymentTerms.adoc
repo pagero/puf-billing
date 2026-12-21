@@ -1,4 +1,4 @@
-Below table show available fields in `cac:PaymentTerms`, note that additional elements has also been added to the extension available in <<_paymentterms>>.
+Below table show available fields in `cac:PaymentTerms`. Note that `cac:PaymentTerms` can be repeated (`0..n`), for example when specifying multiple payment installments, and additional elements are available in the extension described in <<_paymentterms>>.
 
 .Elements added in cac:PaymentTerms
 |===
@@ -13,20 +13,52 @@ Extension is added to provide additional information in the `cac:PaymentTerms` e
 Text describing payment terms.
 
 |`cbc:PenaltySurchargePercent`
-|**Penaly interest rate** +
-Penalty interest rate, numberic value only.
+|**Penalty interest rate** +
+Penalty interest rate, numeric value only.
+
+|`cbc:Amount`
+|**Installment amount** +
+Amount payable for this payment installment. Currency must be provided in attribute `@currencyID`.
+
+|`cbc:Amount/@currencyID`
+|**Installment amount currency** +
+Currency applied for `cbc:Amount`, must be the same as `cbc:DocumentCurrencyCode`. +
+For valid values see code list https://pagero.github.io/puf-code-lists/#_puf_004_currencycode[PUF-004-CURRENCYCODE^].
+
+|`cbc:InstallmentDueDate`
+|**Installment due date** +
+Due date for this payment installment. +
+_Format "YYYY-MM-DD"._ +
+To specify payment installments, repeat `cac:PaymentTerms` at least twice, each with a `cbc:InstallmentDueDate`.
 
 |===
 
-*Example* +
+*Examples* +
 _cac:PaymentTerms example_
 [source,xml]
 ----
 <Invoice>
   <!-- Code omitted for clarity -->
   <cac:PaymentTerms>
-    <cbc:Note>3</cbc:Note>
+    <cbc:Note>Net within 30 days</cbc:Note>
     <cbc:PenaltySurchargePercent>10</cbc:PenaltySurchargePercent>
+  </cac:PaymentTerms>
+  <!-- Code omitted for clarity -->
+</Invoice>
+----
+
+_cac:PaymentTerms example with multiple payment installments_
+[source,xml]
+----
+<Invoice>
+  <!-- Code omitted for clarity -->
+  <cac:PaymentTerms>
+    <cbc:Amount currencyID="EUR">500.00</cbc:Amount>
+    <cbc:InstallmentDueDate>2026-02-15</cbc:InstallmentDueDate>
+  </cac:PaymentTerms>
+  <cac:PaymentTerms>
+    <cbc:Amount currencyID="EUR">500.00</cbc:Amount>
+    <cbc:InstallmentDueDate>2026-03-15</cbc:InstallmentDueDate>
   </cac:PaymentTerms>
   <!-- Code omitted for clarity -->
 </Invoice>

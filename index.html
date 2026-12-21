@@ -768,6 +768,7 @@ table.CodeRay td.code{padding:0 0 0 .75em}
 <li><a href="#_tax_chargeability_esigibilita_iva">5.9.3. Tax chargeability (esigibilita IVA)</a></li>
 <li><a href="#_vat_number_and_fiscal_code">5.9.4. VAT number and fiscal code</a></li>
 <li><a href="#_registration_data_2">5.9.5. Registration data</a></li>
+<li><a href="#_multiple_payment_installments_datipagamento">5.9.6. Multiple payment installments (DatiPagamento)</a></li>
 </ul>
 </li>
 <li><a href="#_malaysia">5.10. Malaysia</a>
@@ -3835,7 +3836,7 @@ Account to be debited in a direct debit payment.</p></td>
 <div class="sect3">
 <h4 id="_cacpaymentterms"><a class="anchor" href="#_cacpaymentterms"></a><a class="link" href="#_cacpaymentterms">cac:PaymentTerms</a></h4>
 <div class="paragraph">
-<p>Below table show available fields in <code>cac:PaymentTerms</code>, note that additional elements has also been added to the extension available in <a href="#_paymentterms">PaymentTerms</a>.</p>
+<p>Below table show available fields in <code>cac:PaymentTerms</code>. Note that <code>cac:PaymentTerms</code> can be repeated (<code>0..n</code>), for example when specifying multiple payment installments, and additional elements are available in the extension described in <a href="#_paymentterms">PaymentTerms</a>.</p>
 </div>
 <table class="tableblock frame-all grid-all stretch">
 <caption class="title">Table 19. Elements added in cac:PaymentTerms</caption>
@@ -3862,13 +3863,31 @@ Text describing payment terms.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>cbc:PenaltySurchargePercent</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Penaly interest rate</strong><br>
-Penalty interest rate, numberic value only.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Penalty interest rate</strong><br>
+Penalty interest rate, numeric value only.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>cbc:Amount</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Installment amount</strong><br>
+Amount payable for this payment installment. Currency must be provided in attribute <code>@currencyID</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>cbc:Amount/@currencyID</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Installment amount currency</strong><br>
+Currency applied for <code>cbc:Amount</code>, must be the same as <code>cbc:DocumentCurrencyCode</code>.<br>
+For valid values see code list <a href="https://pagero.github.io/puf-code-lists/#_puf_004_currencycode" target="_blank" rel="noopener">PUF-004-CURRENCYCODE</a>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>cbc:InstallmentDueDate</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Installment due date</strong><br>
+Due date for this payment installment.<br>
+<em>Format "YYYY-MM-DD".</em><br>
+To specify payment installments, repeat <code>cac:PaymentTerms</code> at least twice, each with a <code>cbc:InstallmentDueDate</code>.</p></td>
 </tr>
 </tbody>
 </table>
 <div class="paragraph">
-<p><strong>Example</strong><br>
+<p><strong>Examples</strong><br>
 <em>cac:PaymentTerms example</em></p>
 </div>
 <div class="listingblock">
@@ -3876,8 +3895,27 @@ Penalty interest rate, numberic value only.</p></td>
 <pre class="CodeRay highlight"><code data-lang="xml"><span class="tag">&lt;Invoice&gt;</span>
   <span class="comment">&lt;!-- Code omitted for clarity --&gt;</span>
   <span class="tag">&lt;cac:PaymentTerms&gt;</span>
-    <span class="tag">&lt;cbc:Note&gt;</span>3<span class="tag">&lt;/cbc:Note&gt;</span>
+    <span class="tag">&lt;cbc:Note&gt;</span>Net within 30 days<span class="tag">&lt;/cbc:Note&gt;</span>
     <span class="tag">&lt;cbc:PenaltySurchargePercent&gt;</span>10<span class="tag">&lt;/cbc:PenaltySurchargePercent&gt;</span>
+  <span class="tag">&lt;/cac:PaymentTerms&gt;</span>
+  <span class="comment">&lt;!-- Code omitted for clarity --&gt;</span>
+<span class="tag">&lt;/Invoice&gt;</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><em>cac:PaymentTerms example with multiple payment installments</em></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="xml"><span class="tag">&lt;Invoice&gt;</span>
+  <span class="comment">&lt;!-- Code omitted for clarity --&gt;</span>
+  <span class="tag">&lt;cac:PaymentTerms&gt;</span>
+    <span class="tag">&lt;cbc:Amount</span> <span class="attribute-name">currencyID</span>=<span class="string"><span class="delimiter">&quot;</span><span class="content">EUR</span><span class="delimiter">&quot;</span></span><span class="tag">&gt;</span>500.00<span class="tag">&lt;/cbc:Amount&gt;</span>
+    <span class="tag">&lt;cbc:InstallmentDueDate&gt;</span>2026-02-15<span class="tag">&lt;/cbc:InstallmentDueDate&gt;</span>
+  <span class="tag">&lt;/cac:PaymentTerms&gt;</span>
+  <span class="tag">&lt;cac:PaymentTerms&gt;</span>
+    <span class="tag">&lt;cbc:Amount</span> <span class="attribute-name">currencyID</span>=<span class="string"><span class="delimiter">&quot;</span><span class="content">EUR</span><span class="delimiter">&quot;</span></span><span class="tag">&gt;</span>500.00<span class="tag">&lt;/cbc:Amount&gt;</span>
+    <span class="tag">&lt;cbc:InstallmentDueDate&gt;</span>2026-03-15<span class="tag">&lt;/cbc:InstallmentDueDate&gt;</span>
   <span class="tag">&lt;/cac:PaymentTerms&gt;</span>
   <span class="comment">&lt;!-- Code omitted for clarity --&gt;</span>
 <span class="tag">&lt;/Invoice&gt;</span></code></pre>
@@ -15137,6 +15175,35 @@ The post code or PIN code as referred to in India must exist on all parties and 
 <h4 id="_registration_data_2"><a class="anchor" href="#_registration_data_2"></a><a class="link" href="#_registration_data_2">5.9.5. Registration data</a></h4>
 <div class="paragraph">
 <p>To provide the registration data (Ufficio, NumeroREA, Capitale Sociale, Socio Unico and Stato Liquidazione) in the XML file please check the extension for <code>cac:AccountingSupplierParty</code> structure <a href="#_registration_data">here</a>.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_multiple_payment_installments_datipagamento"><a class="anchor" href="#_multiple_payment_installments_datipagamento"></a><a class="link" href="#_multiple_payment_installments_datipagamento">5.9.6. Multiple payment installments (DatiPagamento)</a></h4>
+<div class="paragraph">
+<p>To provide multiple payment installments (FatturaPA <code>CondizioniPagamento</code> <code>TP01</code>), repeat <code>cac:PaymentTerms</code> at least twice and populate <code>cbc:Amount</code> (with <code>@currencyID</code> matching <code>cbc:DocumentCurrencyCode</code>) and <code>cbc:InstallmentDueDate</code> (<code>YYYY-MM-DD</code>) in each installment block. See <a href="#_cacpaymentterms">cac:PaymentTerms</a> for the element definitions.</p>
+</div>
+<div class="paragraph">
+<p>Note the UBL element sequence: <code>cbc:Amount</code> must appear before <code>cbc:InstallmentDueDate</code>. The sum of the installment amounts should match <code>cac:LegalMonetaryTotal/cbc:PayableAmount</code>.</p>
+</div>
+<div class="paragraph">
+<p><strong>Example</strong><br>
+<em>Invoice with two payment installments</em></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="xml"><span class="tag">&lt;Invoice&gt;</span>
+    <span class="comment">&lt;!-- Code omitted for clarity --&gt;</span>
+    <span class="tag">&lt;cac:PaymentTerms&gt;</span>
+        <span class="tag">&lt;cbc:Amount</span> <span class="attribute-name">currencyID</span>=<span class="string"><span class="delimiter">&quot;</span><span class="content">EUR</span><span class="delimiter">&quot;</span></span><span class="tag">&gt;</span>610.00<span class="tag">&lt;/cbc:Amount&gt;</span>
+        <span class="tag">&lt;cbc:InstallmentDueDate&gt;</span>2026-02-15<span class="tag">&lt;/cbc:InstallmentDueDate&gt;</span>
+    <span class="tag">&lt;/cac:PaymentTerms&gt;</span>
+    <span class="tag">&lt;cac:PaymentTerms&gt;</span>
+        <span class="tag">&lt;cbc:Amount</span> <span class="attribute-name">currencyID</span>=<span class="string"><span class="delimiter">&quot;</span><span class="content">EUR</span><span class="delimiter">&quot;</span></span><span class="tag">&gt;</span>610.00<span class="tag">&lt;/cbc:Amount&gt;</span>
+        <span class="tag">&lt;cbc:InstallmentDueDate&gt;</span>2026-03-15<span class="tag">&lt;/cbc:InstallmentDueDate&gt;</span>
+    <span class="tag">&lt;/cac:PaymentTerms&gt;</span>
+    <span class="comment">&lt;!-- Code omitted for clarity --&gt;</span>
+<span class="tag">&lt;/Invoice&gt;</span></code></pre>
+</div>
 </div>
 </div>
 </div>
