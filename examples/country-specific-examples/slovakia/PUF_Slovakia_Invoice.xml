@@ -14,17 +14,17 @@
     <cbc:DueDate>2026-04-14</cbc:DueDate>
     <!-- BT-3 Invoice type code -->
     <cbc:InvoiceTypeCode>380</cbc:InvoiceTypeCode>
-    <!-- BT-22 Invoice note (mandatory in SK BP: carries mandatory data without a dedicated structured field) -->
+    <!-- BT-22 Invoice note (conditionally mandatory in SK BP: carries mandatory legal text without a dedicated structured field) -->
     <cbc:Note>Dodanie tovaru podla kupnej zmluvy c. 2026/045.</cbc:Note>
     <!-- BT-5 Invoice currency code -->
     <cbc:DocumentCurrencyCode>EUR</cbc:DocumentCurrencyCode>
-    <!-- BT-10 Buyer reference (SK BP: invoice must carry BT-10 or BT-13 BT-13 purchase order) -->
+    <!-- BT-10 Buyer reference (SK BP: invoice must carry BT-10 or BT-13 purchase order) -->
     <cbc:BuyerReference>OBJ-2026-0789</cbc:BuyerReference>
     <!-- BG-4 Seller -->
     <cac:AccountingSupplierParty>
         <cac:Party>
-            <!-- BT-34 Seller electronic address (Peppol EAS 0158 = Slovak ICO) -->
-            <cbc:EndpointID schemeID="0158">36045612</cbc:EndpointID>
+            <!-- BT-34 Seller electronic address (Peppol EAS 0245 = 10-digit Slovak DIC, per SK PASR v1.1 §1) -->
+            <cbc:EndpointID schemeID="0245">2020317068</cbc:EndpointID>
             <!-- BT-28 Seller trading name -->
             <cac:PartyName>
                 <cbc:Name>Dunaj Dodavatel s.r.o.</cbc:Name>
@@ -71,8 +71,8 @@
         <!-- Customer number, useful to route document to correct recipient in Pagero Online -->
         <cbc:SupplierAssignedAccountID>SK-CUST-001</cbc:SupplierAssignedAccountID>
         <cac:Party>
-            <!-- BT-49 Buyer electronic address (Peppol EAS 0158 = Slovak ICO) -->
-            <cbc:EndpointID schemeID="0158">31654987</cbc:EndpointID>
+            <!-- BT-49 Buyer electronic address (Peppol EAS 0245 = 10-digit Slovak DIC, per SK PASR v1.1 §1) -->
+            <cbc:EndpointID schemeID="0245">2023654987</cbc:EndpointID>
             <!-- BT-45 Buyer trading name -->
             <cac:PartyName>
                 <cbc:Name>Karpaty Odberatel s.r.o.</cbc:Name>

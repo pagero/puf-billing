@@ -31,6 +31,14 @@ A credit note for a partial return against `SK-2026-00042`:
 - `cac:BillingReference` to the preceding invoice (BT-25 / BT-26)
 - `cbc:CreditNoteTypeCode` 381 and `cac:PaymentMeans/cbc:PaymentDueDate` (credit notes do **not** carry a document-level `cbc:DueDate`)
 
+## Identifiers
+
+All three examples use the Slovak Peppol participant identifier scheme `0245` with the ten-digit
+tax identification number (DIČ) in `cbc:EndpointID` (BT-34 / BT-49), per OpenPeppol Slovak
+Republic PASR v1.1 (section 1) and the Financial Directorate supplier and buyer duty guides
+(18 December 2026). The 8-digit company registration number (IČO) stays in
+`cac:PartyLegalEntity/cbc:CompanyID` (BT-30 / BT-47) with scheme `0158`.
+
 ## EN vs SK VAT calculation (reconciliation)
 
 Slovak law calculates VAT **backwards** from the VAT-inclusive total, while EN 16931
