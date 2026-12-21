@@ -135,3 +135,27 @@ _AccountingCustomerParty with both VAT number and fiscal code_
 ==== Registration data
 
 To provide the registration data (Ufficio, NumeroREA, Capitale Sociale, Socio Unico and Stato Liquidazione) in the XML file please check the extension for `cac:AccountingSupplierParty` structure <<_registration_data, here>>.
+
+==== Multiple payment installments (DatiPagamento)
+
+To provide multiple payment installments (FatturaPA `CondizioniPagamento` `TP01`), repeat `cac:PaymentTerms` at least twice and populate `cbc:Amount` (with `@currencyID` matching `cbc:DocumentCurrencyCode`) and `cbc:InstallmentDueDate` (`YYYY-MM-DD`) in each installment block. See <<_cacpaymentterms, cac:PaymentTerms>> for the element definitions.
+
+Note the UBL element sequence: `cbc:Amount` must appear before `cbc:InstallmentDueDate`. The sum of the installment amounts should match `cac:LegalMonetaryTotal/cbc:PayableAmount`.
+
+*Example* +
+_Invoice with two payment installments_
+[source,xml]
+----
+<Invoice>
+    <!-- Code omitted for clarity -->
+    <cac:PaymentTerms>
+        <cbc:Amount currencyID="EUR">610.00</cbc:Amount>
+        <cbc:InstallmentDueDate>2026-02-15</cbc:InstallmentDueDate>
+    </cac:PaymentTerms>
+    <cac:PaymentTerms>
+        <cbc:Amount currencyID="EUR">610.00</cbc:Amount>
+        <cbc:InstallmentDueDate>2026-03-15</cbc:InstallmentDueDate>
+    </cac:PaymentTerms>
+    <!-- Code omitted for clarity -->
+</Invoice>
+----
