@@ -41,8 +41,11 @@
       PINT AE 1.0.5; Guidelines V2.1 18.1.1). This VAT-registered seller sends its TRN
     - BT-32 Seller tax registration identifier: the seller's TIN with @schemeID="AE:TIN",
       sent next to the TRN. A seller that is not registered for VAT sends the TIN alone
-    - BT-48 Buyer VAT identifier: when every VAT category on the document is O, Pagero
-      does not report the buyer's VAT identifier
+    - BT-48 Buyer VAT identifier: on a document whose lines are all outside the scope of VAT
+      (category O), a UAE buyer's TRN is still reported as the buyer VAT identifier (IBT-048,
+      as in PINT AE's Commercial invoice.xml); a foreign buyer's VAT number is not reported as
+      IBT-048 and is reported as IBT-046 instead when the buyer has no Peppol participant
+      identifier (Guidelines V2.1 18.2.2)
     - BTAE-02 cannot flag summary invoice, deemed supply or margin scheme on type 480
       (ibr-157-ae)
     - BTAE-08 Line VAT amount: zero on the out-of-scope line (ibr-104-ae)
